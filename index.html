@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0705">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/jpeg" href="buffalo.jpg">
+  <link rel="apple-touch-icon" href="buffalo.jpg">
+  <title>Fire Buffalo VIP — Official Game Lobby</title>
+  <style>
+    :root {
+      --bg-dark: #0b0605;
+      --bg-card: #1a100c;
+      --gold: #ffcc33;
+      --fire: #ff4500;
+      --neon-green: #00e676;
+      --text-main: #ffffff;
+      --text-muted: #b8a59c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #2a1208 0%, var(--bg-dark) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 15px;
+      background: rgba(18, 9, 6, 0.94);
+      border-bottom: 1px solid rgba(255, 204, 51, 0.28);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 12px rgba(255, 106, 0, 0.6);
+      flex-shrink: 0;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffe066, #ff9900);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text span {
+      font-size: 10.5px;
+      color: var(--neon-green);
+      display: block;
+    }
+
+    .btn-login {
+      background: linear-gradient(180deg, #ffdf6b 0%, #d48800 100%);
+      color: #1a0c00;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 20px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(255, 204, 51, 0.45);
+    }
+
+    /* Marquee */
+    .marquee-box {
+      background: rgba(255, 69, 0, 0.14);
+      border-bottom: 1px solid rgba(255, 140, 0, 0.2);
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #ffd699;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      white-space: nowrap;
+      display: inline-block;
+      animation: scrollText 18s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Hero Promo Banner */
+    .hero-banner {
+      margin: 14px 14px 12px;
+      padding: 20px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #4d1400 0%, #1c0802 55%, #5c2200 100%);
+      border: 1.5px solid rgba(255, 204, 51, 0.45);
+      box-shadow: 0 8px 25px rgba(255, 69, 0, 0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 204, 51, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(255, 204, 51, 0.5);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h2 {
+      font-size: 24px;
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff3b0 0%, #ff9900 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner p {
+      font-size: 12.5px;
+      color: #e6cfc5;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+
+    .btn-primary:active, .btn-download:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ff5e00 0%, #b82900 100%);
+      color: #fff;
+      border: 1px solid #ff9966;
+      box-shadow: 0 4px 14px rgba(255, 69, 0, 0.5);
+    }
+
+    .btn-download {
+      background: linear-gradient(180deg, #00e676 0%, #00994d 100%);
+      color: #032110;
+      border: 1px solid #80ffc0;
+      box-shadow: 0 4px 14px rgba(0, 230, 118, 0.35);
+    }
+
+    /* Quick Action Strip */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 0 14px 16px;
+    }
+
+    .quick-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 204, 51, 0.2);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .quick-card .q-icon {
+      font-size: 20px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .quick-card span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffe6cc;
+    }
+
+    /* Category Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 14px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: #1f130e;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 204, 51, 0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #ffcc33, #cc7a00);
+      color: #1a0c00;
+      border-color: #ffe680;
+    }
+
+    /* Section Title */
+    .section-title {
+      padding: 0 14px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .section-title span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Game Grid */
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 0 14px;
+    }
+
+    .game-card {
+      background: linear-gradient(180deg, #2b150c 0%, #140a07 100%);
+      border: 1.5px solid rgba(255, 204, 51, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s;
+    }
+
+    .game-card:active {
+      transform: scale(0.97);
+    }
+
+    .game-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1a0a04;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hot-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: #ff2a00;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .vip-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(0, 0, 0, 0.72);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .game-info {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .game-info h4 {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffe699;
+      margin-bottom: 5px;
+    }
+
+    .play-pill {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffdf6b 0%, #d48800 100%);
+      color: #1a0c00;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 12px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(18, 9, 6, 0.96);
+      border-top: 1px solid rgba(255, 204, 51, 0.3);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 8px 4px 10px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      gap: 3px;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+    }
+
+    .nav-item .nav-icon {
+      font-size: 20px;
+    }
+
+    .nav-center {
+      margin-top: -28px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 18px rgba(255, 120, 0, 0.8);
+      margin-left: auto;
+      margin-right: auto;
+      display: block;
+    }
+
+    .nav-center img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Welcome Popup Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: linear-gradient(180deg, #2e1307 0%, #140804 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      max-width: 340px;
+      width: 100%;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(255, 102, 0, 0.5);
+    }
+
+    .modal-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      margin-bottom: 10px;
+      box-shadow: 0 0 18px rgba(255, 153, 0, 0.6);
+    }
+
+    .modal-box h3 {
+      color: var(--gold);
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: #f0d8cc;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .modal-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome Popup -->
+  <div class="modal-overlay" id="welcomeModal">
+    <div class="modal-box">
+      <img src="buffalo.jpg" alt="Fire Buffalo VIP" class="modal-img">
+      <h3>FIRE BUFFALO VIP</h3>
+      <p>
+        မင်္ဂလာပါ! ၂၄ နာရီ ငွေသွင်း/ငွေထုတ် မြန်ဆန်စိတ်ချရပြီး Android APK တိုက်ရိုက်ဒေါင်းလုဒ်နှင့် iOS/Web တိုက်ရိုက်ကစားနိုင်ပါပြီ။
+      </p>
+      <div class="modal-btns">
+        <a href="https://github.com/rosea3672-glitch/fire-buffalo-apk/releases/download/v1.0/Fire_Buffalo_9.apk" class="btn-download">
+          ⬇️ APK တိုက်ရိုက်ဒေါင်းမည် (110MB)
+        </a>
+        <a href="https://play.firebuffalo24.online" class="btn-primary">
+          🎮 Web ဖြင့် တိုက်ရိုက်ဆော့မည်
+        </a>
+        <button class="btn-close" onclick="closeModal()">ပိတ်မည် ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">
+          <img src="buffalo.jpg" alt="Logo">
+        </div>
+        <div class="brand-text">
+          <h1>FIRE BUFFALO VIP</h1>
+          <span>● Official Server Online</span>
+        </div>
+      </div>
+      <a href="https://play.firebuffalo24.online" class="btn-login">ဝင်ရောက်မည်</a>
+    </header>
+
+    <!-- Announcement Marquee -->
+    <div class="marquee-box">
+      <span>📢</span>
+      <div style="overflow:hidden; flex:1;">
+        <div class="marquee-track">
+          🔥 Fire Buffalo VIP တရားဝင်ဝဘ်ဆိုဒ်မှ ကြိုဆိုပါသည် • ၂၄ နာရီ ငွေသွင်း/ထုတ် ဝန်ဆောင်မှု • Android APK တိုက်ရိုက်ဒေါင်းလုဒ်ရယူပြီး iPhone ဖြင့် Web တိုက်ရိုက်ကစားနိုင်ပါပြီ 🔥
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-badge">⚡ 1024 WAYS JACKPOT ⚡</div>
+      <h2>FIRE BUFFALO VIP</h2>
+      <p>Android App တိုက်ရိုက်ဒေါင်းလုဒ်ဆွဲကစားနိုင်သလို iPhone / Browser မှလည်း တိုက်ရိုက်ဝင်ဆော့နိုင်ပါသည်</p>
+      <div class="hero-actions">
+        <a href="https://play.firebuffalo24.online" class="btn-primary">
+          🎮 ဂိမ်းဝင်ဆော့မည်
+        </a>
+        <a href="https://github.com/rosea3672-glitch/fire-buffalo-apk/releases/download/v1.0/Fire_Buffalo_9.apk" class="btn-download">
+          ⬇️ APK ဒေါင်းမည်
+        </a>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-strip">
+      <a href="https://t.me/firebuffalo_Official" target="_blank" class="quick-card">
+        <span class="q-icon">💰</span>
+        <span>ငွေသွင်းမည်</span>
+      </a>
+      <a href="https://t.me/firebuffalo_Official" target="_blank" class="quick-card">
+        <span class="q-icon">🏦</span>
+        <span>ငွေထုတ်မည်</span>
+      </a>
+      <a href="https://t.me/firebuffalo_Official" target="_blank" class="quick-card">
+        <span class="q-icon">💬</span>
+        <span>24/7 Telegram</span>
+      </a>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterTab(this)">🔥 နာမည်ကြီး</button>
+      <button class="tab-btn" onclick="filterTab(this)">🐃 ကျွဲဂိမ်း</button>
+      <button class="tab-btn" onclick="filterTab(this)">🎰 VIP စလော့</button>
+      <button class="tab-btn" onclick="filterTab(this)">🏆 Jackpot</button>
+    </div>
+
+    <!-- Game Grid -->
+    <div class="section-title">
+      <h3>🐃 ကျွဲဂိမ်းခန်းများ</h3>
+      <span>တိုက်ရိုက်ဝင်ဆော့ရန် နှိပ်ပါ</span>
+    </div>
+
+    <section class="game-grid">
+      <a href="https://play.firebuffalo24.online" class="game-card">
+        <div class="game-thumb">
+          <span class="hot-tag">HOT</span>
+          <span class="vip-tag">1024 WAYS</span>
+          <img src="buffalo.jpg" alt="Buffalo 1">
+        </div>
+        <div class="game-info">
+          <h4>BUFFALO 1</h4>
+          <span class="play-pill">▶ ဆော့မည်</span>
+        </div>
+      </a>
+
+      <a href="https://play.firebuffalo24.online" class="game-card">
+        <div class="game-thumb">
+          <span class="hot-tag">HOT</span>
+          <span class="vip-tag">VIP</span>
+          <img src="buffalo.jpg" alt="Buffalo 2">
+        </div>
+        <div class="game-info">
+          <h4>BUFFALO 2</h4>
+          <span class="play-pill">▶ ဆော့မည်</span>
+        </div>
+      </a>
+
+      <a href="https://play.firebuffalo24.online" class="game-card">
+        <div class="game-thumb">
+          <span class="vip-tag">MEGA WIN</span>
+          <img src="buffalo.jpg" alt="Buffalo 3">
+        </div>
+        <div class="game-info">
+          <h4>BUFFALO 3</h4>
+          <span class="play-pill">▶ ဆော့မည်</span>
+        </div>
+      </a>
+
+      <a href="https://play.firebuffalo24.online" class="game-card">
+        <div class="game-thumb">
+          <span class="vip-tag">JACKPOT</span>
+          <img src="buffalo.jpg" alt="Buffalo 4">
+        </div>
+        <div class="game-info">
+          <h4>BUFFALO 4</h4>
+          <span class="play-pill">▶ ဆော့မည်</span>
+        </div>
+      </a>
+
+      <a href="https://play.firebuffalo24.online" class="game-card">
+        <div class="game-thumb">
+          <span class="vip-tag">BONUS</span>
+          <img src="buffalo.jpg" alt="Buffalo 5">
+        </div>
+        <div class="game-info">
+          <h4>BUFFALO 5</h4>
+          <span class="play-pill">▶ ဆော့မည်</span>
+        </div>
+      </a>
+
+      <a href="https://play.firebuffalo24.online" class="game-card">
+        <div class="game-thumb">
+          <span class="hot-tag">NEW</span>
+          <span class="vip-tag">VIP</span>
+          <img src="buffalo.jpg" alt="Buffalo 6">
+        </div>
+        <div class="game-info">
+          <h4>BUFFALO 6</h4>
+          <span class="play-pill">▶ ဆော့မည်</span>
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active">
+      <span class="nav-icon">🏠</span>
+      <span>ပင်မ</span>
+    </a>
+    <a href="https://github.com/rosea3672-glitch/fire-buffalo-apk/releases/download/v1.0/Fire_Buffalo_9.apk" class="nav-item">
+      <span class="nav-icon">⬇️</span>
+      <span>ဒေါင်းလုဒ်</span>
+    </a>
+    <a href="https://play.firebuffalo24.online" class="nav-center" title="Play Now">
+      <img src="buffalo.jpg" alt="Play">
+    </a>
+    <a href="https://t.me/firebuffalo_Official" target="_blank" class="nav-item">
+      <span class="nav-icon">💰</span>
+      <span>ငွေသွင်း/ထုတ်</span>
+    </a>
+    <a href="https://t.me/firebuffalo_Official" target="_blank" class="nav-item">
+      <span class="nav-icon">✈️</span>
+      <span>Telegram</span>
+    </a>
+  </nav>
+
+  <script>
+    function closeModal() {
+      document.getElementById('welcomeModal').style.display = 'none';
+    }
+    function filterTab(el) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
